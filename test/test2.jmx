@@ -104,7 +104,7 @@
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="触发APK下载" enabled="true">
           <intProp name="HTTPSampler.connect_timeout">60000</intProp>
           <intProp name="HTTPSampler.response_timeout">300000</intProp>
-          <stringProp name="HTTPSampler.domain">d3lyvwtljhwoqp.cloudfront.net</stringProp>
+          <stringProp name="HTTPSampler.domain">d3kfdlar1jnd7s.cloudfront.net</stringProp>
           <stringProp name="HTTPSampler.protocol">https</stringProp>
           <stringProp name="HTTPSampler.contentEncoding">identity</stringProp>
           <stringProp name="HTTPSampler.path">/fusfgdd.apk</stringProp>
