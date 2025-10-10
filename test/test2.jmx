@@ -107,6 +107,34 @@
             <stringProp name="Assertion.custom_message">APK下载失败</stringProp>
           </ResponseAssertion>
           <hashTree/>
+          // 添加BeanShell后处理器来删除下载的文件
+          <BeanShellPostProcessor guiclass="TestBeanGUI" testclass="BeanShellPostProcessor" testname="删除下载的APK文件" enabled="true">
+            <stringProp name="filename"></stringProp>
+            <stringProp name="parameters"></stringProp>
+            <boolProp name="resetInterpreter">false</boolProp>
+            <stringProp name="script">try {
+    // 获取响应数据字节数组（避免转换为大字符串）
+    byte[] responseData = prev.getResponseData();
+    // 计算真实字节大小（处理null情况）
+    int byteLength = (responseData != null) ? responseData.length : 0;
+    String responseSize = byteLength + " bytes";
+    log.info("APK下载完成，响应大小: " + responseSize);
+
+    // 清空响应数据（注意：需确保后续无依赖响应数据的处理器）
+    prev.setResponseData(new byte[0]);
+    
+    // 可选：定期触发垃圾回收（避免过于频繁）
+    if (Counter == null) Counter = 0;
+    Counter++;
+    if (Counter % 100 == 0) {
+        System.gc();
+        log.info("触发垃圾回收，处理计数: " + Counter);
+    }
+} catch (Exception e) {
+    log.error("处理响应数据失败: " + e.getMessage(), e);
+}</stringProp>
+          </BeanShellPostProcessor>
+          <hashTree/>
         </hashTree>
       </hashTree>
       <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="查看结果树" enabled="false">
